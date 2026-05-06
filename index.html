@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>みらいクエスト — 自分のペースで、未来へ進もう。</title>
+<meta name="description" content="不登校・登校渋りの小中学生のためのオンラインフリースクール。ScratchやRobloxでゲームを作りながら、思考力・自己肯定感・お金の仕組みを楽しく学べます。大阪発。まずは無料体験から。" />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #1a1a2e;
+    --gold: #FFD200;
+    --mint: #38EF7D;
+    --white: #ffffff;
+    --cream: #fdf9ef;
+    --paper: #f6f1e3;
+    --ink: #1a1a2e;
+    --ink-70: #1a1a2eb3;
+    --ink-50: #1a1a2e80;
+    --ink-30: #1a1a2e4d;
+    --ink-15: #1a1a2e26;
+    --rule: #1a1a2e1a;
+    --jp: 'M PLUS Rounded 1c', system-ui, sans-serif;
+    --en: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --hand: 'Caveat', cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: var(--jp); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(253, 249, 239, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 1240px; margin: 0 auto;
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .name { font-weight: 800; font-size: 17px; letter-spacing: 0.04em; }
+  .brand .en { font-family: var(--en); font-weight: 700; font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-50); margin-top: 1px; }
+  .nav-links { display: flex; gap: 26px; margin-left: auto; font-weight: 700; font-size: 13px; }
+  .nav-links a:hover { color: #b48a00; }
+  .nav-cta {
+    background: var(--navy); color: var(--gold);
+    padding: 9px 18px; border-radius: 999px;
+    font-weight: 800; font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 56px 0 72px;
+  }
+  .hero-grid {
+    max-width: 1240px; margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: var(--en);
+    font-weight: 700; font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--ink-70);
+    box-shadow: 2px 3px 0 var(--rule);
+  }
+  .hero .eyebrow i {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
+    box-shadow: 0 0 0 4px #38ef7d33;
+  }
+  .hero h1 {
+    font-family: var(--jp);
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+    margin: 22px 0 24px;
+    color: var(--navy);
+  }
+  .hero h1 .gold {
+    color: #b48a00;
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero h1 .gold::after {
+    content: ""; position: absolute;
+    left: -2px; right: -2px; bottom: 4px;
+    height: 14px; background: var(--gold);
+    z-index: -1; border-radius: 4px;
+    transform: skewX(-6deg);
+  }
+  .hero p.lead {
+    font-size: 17px; line-height: 1.85;
+    color: var(--ink-70);
+    max-width: 540px;
+    margin: 0 0 32px;
+  }
+  .hero .cta-row {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 800; font-size: 15px;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+    border: 0;
+    font-family: var(--jp);
+  }
+  .btn-primary {
+    background: var(--navy); color: var(--gold);
+    box-shadow: 4px 4px 0 var(--ink-15);
+  }
+  .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink-15); }
+  .btn-secondary {
+    background: var(--white); color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .btn .arr { font-family: var(--en); font-weight: 800; }
+
+  /* hero illustration */
+  .hero-art {
+    position: relative;
+  }
+  .hero-art .frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--white);
+    border: 2px solid var(--navy);
+    box-shadow: 10px 10px 0 var(--navy);
+    transform: rotate(0.4deg);
+  }
+  .hero-art .tape {
+    position: absolute;
+    top: -16px; left: 28%;
+    width: 100px; height: 30px;
+    background: rgba(255, 210, 0, 0.7);
+    transform: rotate(-3deg);
+    box-shadow: 1px 2px 0 rgba(26,26,46,0.08);
+  }
+  .hero-art .tape.t2 {
+    left: auto; right: 18%;
+    top: -14px;
+    transform: rotate(5deg);
+    background: rgba(56, 239, 125, 0.6);
+  }
+  .hero-art .tag {
+    position: absolute;
+    bottom: -22px; left: 24px;
+    background: var(--navy); color: var(--white);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: var(--en);
+    font-weight: 800; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 4px 4px 0 var(--ink-15);
+  }
+  .hero-art .tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+  .hero-art .float-note {
+    position: absolute;
+    bottom: -28px; right: -12px;
+    background: var(--white);
+    border: 2px solid var(--navy);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-family: var(--hand);
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 700;
+    transform: rotate(3deg);
+    box-shadow: 4px 4px 0 var(--ink-15);
+  }
+  .hero-art .float-note .heart { color: #e64f4f; }
+
+  /* hero stats strip */
+  .stats {
+    max-width: 1240px; margin: 56px auto 0;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  .stat {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat .num { font-family: var(--en); font-weight: 800; font-size: 36px; color: var(--navy); line-height: 1; }
+  .stat .num small { font-size: 18px; color: var(--ink-70); margin-left: 2px; }
+  .stat .lbl { font-size: 12px; color: var(--ink-70); letter-spacing: 0.04em; }
+
+  /* ============ SECTION shell ============ */
+  section { padding: 100px 0; position: relative; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--en);
+    font-weight: 700; font-size: 11px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-50);
+  }
+  .sec-eyebrow .line { width: 28px; height: 2px; background: var(--mint); }
+  .sec-title {
+    font-family: var(--jp); font-weight: 800;
+    font-size: 44px; line-height: 1.18;
+    margin: 14px 0 16px; color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+  .sec-lead {
+    font-size: 16px; line-height: 1.85; color: var(--ink-70);
+    max-width: 720px;
+  }
+
+  /* ============ pain points ============ */
+  .pains { background: var(--paper); }
+  .pains::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px;
+    background: repeating-linear-gradient(45deg, transparent 0 8px, var(--cream) 8px 9px);
+    opacity: 0.5;
+  }
+  .pain-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .pain-card {
+    background: var(--white);
+    border: 2px solid var(--navy);
+    border-radius: 18px;
+    padding: 28px 26px;
+    position: relative;
+    box-shadow: 5px 5px 0 var(--navy);
+    transition: transform 0.15s;
+  }
+  .pain-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--navy); }
+  .pain-card .quote {
+    font-family: var(--en); font-weight: 800;
+    font-size: 60px; line-height: 0.4;
+    color: var(--gold);
+  }
+  .pain-card h3 {
+    font-family: var(--jp); font-weight: 800;
+    font-size: 19px; line-height: 1.5;
+    margin: 18px 0 10px; color: var(--navy);
+  }
+  .pain-card p {
+    font-size: 13px; line-height: 1.8; color: var(--ink-70); margin: 0;
+  }
+  .pain-card .who {
+    margin-top: 16px;
+    font-size: 11px; color: var(--ink-50);
+    letter-spacing: 0.08em;
+    border-top: 1px dashed var(--ink-30);
+    padding-top: 12px;
+  }
+  .pains .turn {
+    margin-top: 64px;
+    text-align: center;
+    font-family: var(--hand);
+    font-size: 38px;
+    color: var(--navy);
+    transform: rotate(-1deg);
+  }
+  .pains .turn .arrow {
+    display: block; font-size: 28px; margin-top: 8px;
+    color: var(--mint);
+  }
+
+  /* ============ about ============ */
+  .about { background: var(--cream); }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-card {
+    position: relative;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 24px;
+    padding: 56px 48px;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: ""; position: absolute;
+    width: 600px; height: 600px;
+    right: -300px; top: -200px;
+    background: radial-gradient(circle, #38ef7d22 0%, transparent 60%);
+  }
+  .about-card .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 18% 22%, #ffffff66 50%, transparent 51%),
+      radial-gradient(1px 1px at 38% 60%, #ffffff44 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 32%, #ffffff66 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 80%, #ffffff44 50%, transparent 51%);
+    pointer-events: none;
+  }
+  .about-card h3 {
+    font-family: var(--jp); font-weight: 800;
+    font-size: 30px; line-height: 1.4; margin: 18px 0 18px;
+    color: var(--white); position: relative;
+  }
+  .about-card h3 .gold { color: var(--gold); }
+  .about-card p {
+    font-size: 15px; line-height: 1.95; color: #ffffffcc; position: relative;
+  }
+  .about-card .sig {
+    margin-top: 28px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--hand);
+    font-size: 22px;
+    color: var(--gold);
+    position: relative;
+  }
+  .about-card .badge {
+    position: absolute;
+    top: -18px; right: 28px;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 800; font-size: 11px;
+    letter-spacing: 0.18em;
+    transform: rotate(4deg);
+    box-shadow: 3px 3px 0 #1a1a2e;
+  }
+  .about-points { display: flex; flex-direction: column; gap: 22px; }
+  .about-point {
+    background: var(--white);
+    border: 1.5px solid var(--rule);
+    border-radius: 16px;
+    padding: 24px 26px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px; align-items: start;
+  }
+  .about-point .num {
+    font-family: var(--en);
+    font-weight: 800; font-size: 28px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gold); color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--navy);
+  }
+  .about-point h4 {
+    margin: 0 0 6px;
+    font-family: var(--jp); font-weight: 800; font-size: 17px;
+  }
+  .about-point p { font-size: 13px; line-height: 1.8; color: var(--ink-70); margin: 0; }
+
+  /* ============ session flow ============ */
+  .day { background: var(--paper); }
+  .day-track {
+    margin-top: 48px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  .day-track::before {
+    content: ""; position: absolute;
+    left: 8%; right: 8%; top: 60px;
+    height: 3px;
+    background-image: repeating-linear-gradient(90deg, var(--navy) 0 8px, transparent 8px 16px);
+    opacity: 0.35;
+    z-index: 0;
+  }
+  .day-step {
+    position: relative; z-index: 1;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 14px;
+  }
+  .day-step .dot {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2.5px solid var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--en); font-weight: 800;
+    font-size: 14px; color: var(--navy);
+    box-shadow: 3px 3px 0 var(--navy);
+    flex-shrink: 0;
+    margin-top: 32px;
+  }
+  .day-step .dot.is-active { background: var(--gold); }
+  .day-step .time {
+    font-family: var(--en); font-weight: 800; font-size: 11px;
+    letter-spacing: 0.18em; color: var(--ink-50);
+  }
+  .day-step h4 {
+    font-family: var(--jp); font-weight: 800; font-size: 15px;
+    margin: 0;
+  }
+  .day-step p {
+    font-size: 12px; line-height: 1.7; color: var(--ink-70); margin: 0;
+  }
+
+  /* ============ courses ============ */
+  .courses { background: var(--cream); }
+  .course-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+  }
+  .course-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 30px;
+    border: 1.5px solid var(--rule);
+    position: relative;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(26,26,46,0.1);
+  }
+  .course-card.is-feature {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .course-card .pill {
+    display: inline-block;
+    font-family: var(--en); font-weight: 700; font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    background: var(--gold); color: var(--navy);
+    padding: 5px 10px; border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .course-card.is-feature .pill { background: var(--mint); color: var(--navy); }
+  .course-card h3 {
+    font-family: var(--jp); font-weight: 800; font-size: 24px;
+    margin: 0 0 8px; line-height: 1.3;
+  }
+  .course-card .age {
+    font-size: 12px; color: var(--ink-50); letter-spacing: 0.04em;
+    margin-bottom: 18px;
+  }
+  .course-card.is-feature .age { color: #ffffff99; }
+  .course-card p {
+    font-size: 13px; line-height: 1.8; color: var(--ink-70); margin: 0 0 22px;
+  }
+  .course-card.is-feature p { color: #ffffffcc; }
+  .course-card ul {
+    list-style: none; margin: 0; padding: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .course-card.is-feature ul { border-top-color: #ffffff22; }
+  .course-card li {
+    font-size: 13px; padding-left: 22px; position: relative;
+  }
+  .course-card li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: var(--mint); font-weight: 800;
+  }
+  .course-card .price {
+    margin-top: 24px; padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .course-card.is-feature .price { border-top-color: #ffffff22; }
+  .course-card .price .num {
+    font-family: var(--en); font-weight: 800; font-size: 32px;
+    color: var(--navy);
+  }
+  .course-card.is-feature .price .num { color: var(--gold); }
+  .course-card .price .unit { font-size: 12px; color: var(--ink-50); }
+  .course-card.is-feature .price .unit { color: #ffffff99; }
+
+  /* ============ testimonials ============ */
+  .voices { background: var(--paper); }
+  .voice-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .voice {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 30px 32px;
+    border: 1.5px solid var(--rule);
+    position: relative;
+  }
+  .voice .stars-row {
+    color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 14px;
+  }
+  .voice h4 {
+    font-family: var(--jp); font-weight: 800; font-size: 17px;
+    margin: 0 0 12px; color: var(--navy);
+  }
+  .voice p { font-size: 14px; line-height: 1.85; color: var(--ink-70); margin: 0 0 18px; }
+  .voice .who {
+    display: flex; align-items: center; gap: 12px;
+    border-top: 1px dashed var(--ink-30); padding-top: 14px;
+  }
+  .voice .av {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--jp); font-weight: 800; color: var(--navy); font-size: 16px;
+  }
+  .voice .who .nm { font-size: 13px; font-weight: 800; }
+  .voice .who .meta { font-size: 11px; color: var(--ink-50); }
+
+  /* ============ FAQ ============ */
+  .faq { background: var(--cream); }
+  .faq-list {
+    margin-top: 40px;
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 820px;
+  }
+  .faq-item {
+    background: var(--white);
+    border: 1.5px solid var(--rule);
+    border-radius: 14px;
+    padding: 22px 26px;
+    transition: 0.2s;
+  }
+  .faq-item:hover { border-color: var(--navy); }
+  .faq-item .q {
+    display: flex; gap: 16px; align-items: flex-start;
+    font-family: var(--jp); font-weight: 800; font-size: 16px;
+    color: var(--navy);
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-item .q::before {
+    content: "Q"; flex-shrink: 0;
+    font-family: var(--en); font-weight: 800; color: var(--gold);
+    background: var(--navy); width: 26px; height: 26px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .faq-item .q-text { flex: 1; }
+  .faq-item .q-toggle {
+    flex-shrink: 0;
+    font-family: var(--en); font-weight: 800; font-size: 20px;
+    color: var(--ink-50); line-height: 1;
+    transition: transform 0.2s;
+  }
+  .faq-item.is-open .q-toggle { transform: rotate(45deg); color: var(--navy); }
+  .faq-item .a {
+    display: none;
+    margin-top: 14px;
+    padding-left: 42px;
+    font-size: 14px; line-height: 1.85;
+    color: var(--ink-70);
+  }
+  .faq-item.is-open .a { display: block; }
+
+  /* ============ CTA ============ */
+  .cta-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band .bg-stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 22%, #ffffff66 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 70%, #ffffff44 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 44% 18%, #ffffff55 50%, transparent 51%),
+      radial-gradient(1px 1px at 60% 80%, #ffffff44 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 76% 30%, #ffffff66 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 70%, #ffffff44 50%, transparent 51%);
+  }
+  .cta-band svg.arc {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+  .cta-inner {
+    position: relative; z-index: 2;
+    max-width: 1100px; margin: 0 auto; padding: 0 32px;
+    text-align: center;
+  }
+  .cta-inner .stamp {
+    display: inline-block;
+    font-family: var(--hand); font-size: 28px; color: var(--mint);
+    transform: rotate(-3deg);
+    margin-bottom: 12px;
+  }
+  .cta-inner h2 {
+    font-family: var(--jp); font-weight: 800;
+    font-size: 52px; line-height: 1.18;
+    margin: 0 0 20px; color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .cta-inner h2 .gold { color: var(--gold); }
+  .cta-inner p {
+    font-size: 16px; line-height: 1.85; color: #ffffffcc;
+    max-width: 640px; margin: 0 auto 32px;
+  }
+  .cta-buttons {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-light {
+    background: var(--gold); color: var(--navy);
+    box-shadow: 4px 4px 0 #ffffff22;
+  }
+  .btn-light:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #ffffff22; }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 2px solid #ffffff44;
+  }
+  .btn-ghost:hover { border-color: var(--mint); color: var(--mint); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--cream);
+    padding: 56px 0 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .foot-inner {
+    max-width: 1240px; margin: 0 auto; padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .foot-brand p {
+    font-size: 13px; line-height: 1.8; color: var(--ink-70);
+    margin: 14px 0 0; max-width: 320px;
+  }
+  .foot-col h5 {
+    font-family: var(--en); font-weight: 800;
+    font-size: 11px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ink-50);
+    margin: 0 0 18px;
+  }
+  .foot-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+  .foot-col a:hover { color: #b48a00; }
+  .foot-bot {
+    margin-top: 40px; padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    max-width: 1240px; margin-left: auto; margin-right: auto;
+    padding-left: 32px; padding-right: 32px;
+    display: flex; justify-content: space-between;
+    font-size: 11px; letter-spacing: 0.12em; color: var(--ink-50);
+    text-transform: uppercase; font-family: var(--en);
+  }
+
+  .doodle {
+    position: absolute; pointer-events: none;
+    color: var(--ink-30);
+    z-index: 0;
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid, .about-layout, .voice-grid { grid-template-columns: 1fr; gap: 40px; }
+    .pain-grid, .course-grid { grid-template-columns: 1fr; }
+    .day-track { grid-template-columns: 1fr; gap: 22px; }
+    .day-track::before { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .foot-inner { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 44px; }
+    .sec-title { font-size: 32px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mq-mark" viewBox="0 0 100 100">
+      <path d="M 18 78 Q 26 58 50 50 Q 74 42 86 22" fill="none" stroke="#38EF7D" stroke-width="6" stroke-linecap="round" />
+      <path d="M 50 12 C 64 12 78 26 82 44 C 84 54 80 64 70 70 C 60 76 46 80 32 78 C 22 76 18 70 18 62 C 18 46 32 12 50 12 Z" fill="#1a1a2e" />
+      <polygon points="50,28 54.7,40.4 67.7,40.7 57.4,48.7 61.1,61.2 50,53.7 38.9,61.2 42.6,48.7 32.3,40.7 45.3,40.4" fill="#FFD200" />
+      <circle cx="86" cy="22" r="4" fill="#38EF7D" />
+    </symbol>
+    <symbol id="mq-mark-reverse" viewBox="0 0 100 100">
+      <path d="M 18 78 Q 26 58 50 50 Q 74 42 86 22" fill="none" stroke="#38EF7D" stroke-width="6" stroke-linecap="round" />
+      <path d="M 50 12 C 64 12 78 26 82 44 C 84 54 80 64 70 70 C 60 76 46 80 32 78 C 22 76 18 70 18 62 C 18 46 32 12 50 12 Z" fill="#ffffff" />
+      <polygon points="50,28 54.7,40.4 67.7,40.7 57.4,48.7 61.1,61.2 50,53.7 38.9,61.2 42.6,48.7 32.3,40.7 45.3,40.4" fill="#FFD200" />
+      <circle cx="86" cy="22" r="4" fill="#38EF7D" />
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg width="36" height="36" viewBox="0 0 100 100"><use href="#mq-mark"/></svg>
+      <div>
+        <div class="name">みらいクエスト</div>
+        <div class="en">Mirai&nbsp;&nbsp;Quest</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">私たちについて</a>
+      <a href="#day">セッションのながれ</a>
+      <a href="#courses">コース</a>
+      <a href="#voices">保護者の声</a>
+      <a href="#faq">よくある質問</a>
+    </div>
+    <a class="nav-cta" href="https://forms.gle/RUM38Kef99uf5sFE8" target="_blank" rel="noopener">無料で体験する →</a>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding-top:64px;">
+  <svg class="doodle" style="top:60px; left:-40px;" width="160" height="120" viewBox="0 0 160 120">
+    <path d="M 10 60 Q 40 20 70 60 T 130 60 T 190 60" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" opacity="0.18"/>
+  </svg>
+  <svg class="doodle" style="bottom:80px; right:0; transform:rotate(20deg);" width="160" height="160" viewBox="0 0 160 160">
+    <circle cx="80" cy="80" r="40" fill="none" stroke="#FFD200" stroke-width="3" stroke-dasharray="2 8"/>
+    <circle cx="80" cy="80" r="60" fill="none" stroke="#1a1a2e" stroke-width="2" opacity="0.15"/>
+  </svg>
+
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>Online Free School · 小中学生向け · 大阪発</span>
+      <h1>
+        学校じゃなくても<br/>
+        だいじょうぶ。<br/>
+        <span class="gold">未来へ進もう。</span>
+      </h1>
+      <p class="lead">
+        「行きたくない朝」も、「家にいる午後」も、<br/>
+        ぜんぶ学びになる場所。<br/>
+        みらいクエストは、ゲームづくりを通して<br/>
+        思考力と自己肯定感を育むオンラインスクールです。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://forms.gle/RUM38Kef99uf5sFE8" target="_blank" rel="noopener">無料体験を申し込む <span class="arr">→</span></a>
+        <a class="btn btn-secondary" href="#about">どんなところ？</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="frame">
+        <span class="tape"></span>
+        <span class="tape t2"></span>
+        <img src="./Gemini_Generated_Image.png" alt="みらいクエスト スクールの様子" style="display:block;width:100%;height:auto;"/>
+        <span class="tag"><span class="dot"></span>A typical Saturday session</span>
+      </div>
+      <div class="float-note">
+        ここなら、しゃべれる。<span class="heart">♥</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="stats">
+    <div class="stat"><div class="num">無料<small>体験</small></div><div class="lbl">まず試してみてください</div></div>
+    <div class="stat"><div class="num">6<small>名以下</small></div><div class="lbl">少人数クラス・顔なじみになれる</div></div>
+    <div class="stat"><div class="num">3<small>ステージ</small></div><div class="lbl">Scratch → Roblox → Unity</div></div>
+    <div class="stat"><div class="num">週末<small>開催</small></div><div class="lbl">土曜・日曜（オンライン）</div></div>
+  </div>
+</section>
+
+
+<!-- PAINS -->
+<section class="pains" id="pains">
+  <div class="container">
+    <span class="sec-eyebrow"><span class="line"></span>こんなお気持ち、ありませんか？</span>
+    <h2 class="sec-title">学校に行けない=だめなこと、<br/>ではないと思うのです。</h2>
+    <p class="sec-lead">
+      朝、起きるのがつらい。教室の音がしんどい。理由はうまく言えないけれど、行きたくない。
+      そういう気持ちは、お子さまだけのものじゃありません。
+    </p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="quote">"</div>
+        <h3>「学校には行けないけど、何か続けたい」</h3>
+        <p>家でもちゃんと取り組める場所があれば。一緒にやれる仲間がいれば、もう少し前に進めそう。</p>
+        <div class="who">— 中学1年生・本人より</div>
+      </div>
+      <div class="pain-card">
+        <div class="quote">"</div>
+        <h3>「家でずっとひとり、になってほしくない」</h3>
+        <p>無理に学校へ戻すのではなく、別の選択肢を一緒に探したい。ゲームが好きなら、そこから始められないか。</p>
+        <div class="who">— 小学5年生のお母さま</div>
+      </div>
+      <div class="pain-card">
+        <div class="quote">"</div>
+        <h3>「好きなことで、自信をつけてほしい」</h3>
+        <p>ゲームが好きなのに、「ゲームばっかり」と言ってしまう。その好きを、力に変える場所があれば。</p>
+        <div class="who">— 小学6年生のお父さま</div>
+      </div>
+    </div>
+
+    <div class="turn">
+      ──そのお気持ちが、はじまりです。
+      <span class="arrow">↓</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <span class="sec-eyebrow"><span class="line"></span>私たちについて · About</span>
+    <h2 class="sec-title">「ぜんぶ正解」って<br/>言える場所をつくる。</h2>
+
+    <div class="about-layout" style="margin-top:48px;">
+      <div class="about-card">
+        <div class="stars"></div>
+        <span class="badge">Our Mission</span>
+        <svg width="56" height="56" viewBox="0 0 100 100"><use href="#mq-mark-reverse"/></svg>
+        <h3>
+          子ども一人ひとりが、<br/>
+          自分の <span class="gold">「好き」</span> を<br/>
+          見つけられるように。
+        </h3>
+        <p>
+          学校に通うこと「だけ」が成長じゃない。<br/>
+          ゲームが好きなら、それが最高のスタート地点です。<br/><br/>
+          みらいクエストは、ScratchやRobloxでゲームを作りながら、
+          論理的思考・自己表現・お金の仕組みを自然に学べる場所。
+          子どもたちが安心して立ち止まれて、「やってみたい」を
+          思いきり追いかけられる居場所でありたいと思っています。
+        </p>
+        <div class="sig">— 代表 なおき先生</div>
+      </div>
+
+      <div class="about-points">
+        <div class="about-point">
+          <div class="num">01</div>
+          <div>
+            <h4>来ても、来なくても、いい。</h4>
+            <p>毎回参加する必要はありません。「今日は声を聞きたい」「今日は見てるだけ」、その気持ちを尊重します。</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="num">02</div>
+          <div>
+            <h4>少人数の安心したクラス。</h4>
+            <p>1クラス最大6名。顔と名前を覚えてくれる先生がいます。カメラオフ・マイクオフのままでも大丈夫。</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="num">03</div>
+          <div>
+            <h4>ゲームを作りながら、学ぶ。</h4>
+            <p>Scratch → Roblox → Unity とステップアップ。ゲームづくりを通じて思考力・自己肯定感・お金の仕組みを身につけます。</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="num">04</div>
+          <div>
+            <h4>保護者にも伴走します。</h4>
+            <p>当事者家族でもある代表が、家での過ごし方や今後の不安を一緒に考えます。どんな小さなことでもどうぞ。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SESSION FLOW -->
+<section class="day" id="day">
+  <div class="container">
+    <span class="sec-eyebrow"><span class="line"></span>セッションのながれ · A session with us</span>
+    <h2 class="sec-title">こんな2時間を、一緒に。</h2>
+    <p class="sec-lead">週末の午前中、Zoomで集まります。カメラもマイクもオフのまま参加できます。</p>
+
+    <div class="day-track">
+      <div class="day-step">
+        <div class="time">10:00</div>
+        <div class="dot is-active">START</div>
+        <h4>チェックイン</h4>
+        <p>今日の気分を一言で。絵文字だけでもOK。</p>
+      </div>
+      <div class="day-step">
+        <div class="time">10:15</div>
+        <div class="dot">01</div>
+        <h4>今日のクエスト</h4>
+        <p>何を作るかを一緒に確認。難しくない！</p>
+      </div>
+      <div class="day-step">
+        <div class="time">10:30</div>
+        <div class="dot is-active">★</div>
+        <h4>制作タイム</h4>
+        <p>Scratchでゲームを作る！自分のペースで。</p>
+      </div>
+      <div class="day-step">
+        <div class="time">11:20</div>
+        <div class="dot">02</div>
+        <h4>発表 ＆ シェア</h4>
+        <p>作ったものを見せ合う。みんな拍手！</p>
+      </div>
+      <div class="day-step">
+        <div class="time">11:45</div>
+        <div class="dot">END</div>
+        <h4>ふりかえり</h4>
+        <p>「今日できたこと」を1つだけ書く。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="container">
+    <span class="sec-eyebrow"><span class="line"></span>コース · Plans</span>
+    <h2 class="sec-title">3つのコース、自分にあう速さで。</h2>
+    <p class="sec-lead">いつでも変更・お休みOK。お子さまの様子に合わせて、ご家庭と一緒に決めていきます。</p>
+
+    <div class="course-grid">
+      <div class="course-card">
+        <span class="pill">Light</span>
+        <h3>ライト</h3>
+        <div class="age">月2回 · 週末 / 小学生〜中学生</div>
+        <p>「まず試してみたい」「ゆっくり慣れたい」というお子さまへ。月2回、自分のペースから。</p>
+        <ul>
+          <li>月2回のセッション参加</li>
+          <li>Scratchゲームづくり</li>
+          <li>チャットでの個別サポート</li>
+        </ul>
+        <div class="price"><span class="num">¥10,000</span><span class="unit">/ 月（税込）</span></div>
+      </div>
+
+      <div class="course-card is-feature">
+        <span class="pill">★ Recommended</span>
+        <h3>スタンダード</h3>
+        <div class="age">月4回 · 週末 / 小学生〜中学生</div>
+        <p>もっとも人気のコース。毎週末に仲間と集まり、ゲームづくりを通じてしっかりステップアップ。</p>
+        <ul>
+          <li>月4回のセッション参加</li>
+          <li>Scratch → Roblox 進捗サポート</li>
+          <li>月1回 保護者面談</li>
+          <li>チャットでの個別サポート</li>
+        </ul>
+        <div class="price"><span class="num">¥20,000</span><span class="unit">/ 月（税込）</span></div>
+      </div>
+
+      <div class="course-card">
+        <span class="pill">Full</span>
+        <h3>フルクエスト</h3>
+        <div class="age">月4回 + 個別 / 小学生〜高校生</div>
+        <p>「本格的に力をつけたい」「進路にもつなげたい」というお子さまへ。個別サポートつき。</p>
+        <ul>
+          <li>月4回のセッション参加</li>
+          <li>Roblox → Unity 本格開発</li>
+          <li>月2回 個別面談</li>
+          <li>ポートフォリオ制作サポート</li>
+        </ul>
+        <div class="price"><span class="num">¥30,000</span><span class="unit">/ 月（税込）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- VOICES -->
+<section class="voices" id="voices">
+  <div class="container">
+    <span class="sec-eyebrow"><span class="line"></span>保護者の声 · Voices</span>
+    <h2 class="sec-title">家のなかが、すこし軽くなった。</h2>
+
+    <div class="voice-grid">
+      <div class="voice">
+        <div class="stars-row">★★★★★</div>
+        <h4>「行ってきます」が言える日が増えました</h4>
+        <p>
+          学校から離れていた期間、家の空気がずっと重かった。
+          みらいクエストに参加してから、画面の向こうに友達ができて、
+          自分の部屋から「行ってきます」と声をかけてくれる日が増えました。
+        </p>
+        <div class="who">
+          <div class="av">M</div>
+          <div>
+            <div class="nm">Mさん</div>
+            <div class="meta">中1男子のお母さま</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice">
+        <div class="stars-row">★★★★★</div>
+        <h4>本人が「自分で決めた」感覚を持てた</h4>
+        <p>
+          ゲームを作るという目標を本人が決めて、自分で参加してくれました。
+          「自分で決めた」という感覚が、少しずつ自信になっています。
+          ゲーム好きを活かせる場所があって良かったです。
+        </p>
+        <div class="who">
+          <div class="av">K</div>
+          <div>
+            <div class="nm">Kさん</div>
+            <div class="meta">小5女子のお父さま</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <span class="sec-eyebrow"><span class="line"></span>よくある質問 · FAQ</span>
+    <h2 class="sec-title">迷っているご家庭からの<br/>ご質問にお答えします。</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="q"><span class="q-text">カメラ・マイクはオンにしないとダメですか？</span><span class="q-toggle">+</span></div>
+        <div class="a">まったく必要ありません。カメラオフ・マイクオフのまま参加できます。「いてくれるだけで仲間」というスタンスです。チャットだけの参加も大歓迎です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q"><span class="q-text">プログラミング経験がなくても大丈夫ですか？</span><span class="q-toggle">+</span></div>
+        <div class="a">大丈夫です！Scratchはビジュアルプログラミングなので、文字を打たなくてもゲームが作れます。みんなゼロから始めます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q"><span class="q-text">どんな先生ですか？</span><span class="q-toggle">+</span></div>
+        <div class="a">なおき先生がIT・AIの知識と当事者家族としての経験を持ちながら指導します。「気持ちが分かる人」がそばにいる安心感を大切にしています。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q"><span class="q-text">無料体験はどんな内容ですか？</span><span class="q-toggle">+</span></div>
+        <div class="a">Zoomで約2時間のセッション体験です。実際にScratchでかんたんなゲームを作ります。お子さまだけ、保護者さまと一緒、どちらでも参加できます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q"><span class="q-text">途中でコースを変えたり、お休みしたりできますか？</span><span class="q-toggle">+</span></div>
+        <div class="a">もちろんです。月単位でいつでも変更・休会できます。「無理なく続けられること」が一番だと考えています。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-band" id="cta">
+  <div class="bg-stars"></div>
+  <svg class="arc" viewBox="0 0 1440 400" preserveAspectRatio="none">
+    <path d="M -50 360 Q 400 280 850 220 T 1500 60" fill="none" stroke="#38EF7D" stroke-width="3" stroke-linecap="round" opacity="0.7" stroke-dasharray="2 14" />
+    <g fill="#FFD200">
+      <circle cx="220" cy="320" r="3" />
+      <circle cx="640" cy="240" r="3.5" />
+      <circle cx="1080" cy="160" r="3" />
+    </g>
+  </svg>
+  <div class="cta-inner">
+    <span class="stamp">まずは、見にきてみて。</span>
+    <h2>はじめの一歩を、<br/><span class="gold">ここから。</span></h2>
+    <p>無料体験は、Zoom で約2時間。お子さま一人での参加も、保護者さま同伴もOKです。<br/>「こんなところ、なんだ」を確かめにきてください。</p>
+    <div class="cta-buttons">
+      <a class="btn btn-light" href="https://forms.gle/RUM38Kef99uf5sFE8" target="_blank" rel="noopener">無料体験を申し込む <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="mailto:tombo0404@gmail.com">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="#top">
+        <svg width="36" height="36" viewBox="0 0 100 100"><use href="#mq-mark"/></svg>
+        <div>
+          <div class="name">みらいクエスト</div>
+          <div class="en">Mirai&nbsp;&nbsp;Quest</div>
+        </div>
+      </a>
+      <p>不登校・登校渋りの子どもたちのためのオンラインフリースクール。<br/>ゲームづくりで、自信と未来をつくろう。</p>
+    </div>
+    <div class="foot-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#day">セッションのながれ</a></li>
+        <li><a href="#voices">保護者の声</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Plans</h5>
+      <ul>
+        <li><a href="#courses">ライト（¥10,000）</a></li>
+        <li><a href="#courses">スタンダード（¥20,000）</a></li>
+        <li><a href="#courses">フルクエスト（¥30,000）</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://forms.gle/RUM38Kef99uf5sFE8" target="_blank" rel="noopener">無料体験申し込み</a></li>
+        <li><a href="mailto:tombo0404@gmail.com">tombo0404@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Mirai Quest</span>
+    <span>Made with ♥ in 大阪</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item .q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.closest('.faq-item').classList.toggle('is-open');
+    });
+  });
+</script>
+
+</body>
+</html>
